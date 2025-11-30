@@ -546,7 +546,14 @@ export function initLegacyApp() {
         const name = document.getElementById('reg_name').value.trim();
         const email = document.getElementById('reg_email').value.trim();
         const password = document.getElementById('reg_password').value;
+
+        // Basic required-field check
         if (!name || !email || !password) { alert('Fill required fields'); return; }
+
+        // Password validation: at least 6 characters and at least one special character
+        if (password.length < 6) { alert('Password must be at least 6 characters long.'); return; }
+        if (!/[^A-Za-z0-9]/.test(password)) { alert('Password must contain at least one special character (e.g. !@#$%).'); return; }
+
         if (store.users.some(u => u.email === email)) { alert('Email already registered'); return; }
         if (role === 'visitor') {
           const id = 'u_' + Date.now();
